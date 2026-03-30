@@ -3,6 +3,7 @@ import { getBearerToken, verifyToken } from "../../../../lib/auth";
 import { run } from "../../../../lib/db";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function PUT(request, { params }) {
   const token = getBearerToken(request);
@@ -24,7 +25,7 @@ export async function PUT(request, { params }) {
     }
 
     const result = await run(
-      "UPDATE jokes SET text = ? WHERE id = ? AND created_by = ?",
+      "UPDATE jokes SET text = $1 WHERE id = $2 AND created_by = $3",
       [text, id, user.id]
     );
 
@@ -56,7 +57,7 @@ export async function DELETE(request, { params }) {
     const { id } = params;
 
     const result = await run(
-      "DELETE FROM jokes WHERE id = ? AND created_by = ?",
+      "DELETE FROM jokes WHERE id = $1 AND created_by = $2",
       [id, user.id]
     );
 
@@ -72,4 +73,3 @@ export async function DELETE(request, { params }) {
     return NextResponse.json({ message: "Server error" }, { status: 500 });
   }
 }
-

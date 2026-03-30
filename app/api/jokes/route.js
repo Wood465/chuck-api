@@ -3,6 +3,7 @@ import { getBearerToken, verifyToken } from "../../../lib/auth";
 import { all, run } from "../../../lib/db";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
@@ -34,7 +35,7 @@ export async function POST(request) {
     }
 
     const result = await run(
-      "INSERT INTO jokes (text, created_by) VALUES (?, ?)",
+      "INSERT INTO jokes (text, created_by) VALUES ($1, $2) RETURNING id",
       [text, user.id]
     );
 

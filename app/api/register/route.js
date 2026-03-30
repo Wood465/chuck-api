@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { run } from "../../../lib/db";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function POST(request) {
   try {
@@ -17,7 +18,7 @@ export async function POST(request) {
 
     const hashedPassword = await bcrypt.hash(password, 10);
     const result = await run(
-      "INSERT INTO users (username, password) VALUES (?, ?)",
+      "INSERT INTO users (username, password) VALUES ($1, $2) RETURNING id",
       [username, hashedPassword]
     );
 
@@ -26,7 +27,7 @@ export async function POST(request) {
       { status: 201 }
     );
   } catch (error) {
-    if (error && String(error.message).includes("UNIQUE")) {
+    if (error?.code === "23505") {
       return NextResponse.json({ message: "User already exists" }, { status: 400 });
     }
 

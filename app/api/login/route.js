@@ -4,6 +4,7 @@ import { signToken } from "../../../lib/auth";
 import { get } from "../../../lib/db";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function POST(request) {
   try {
@@ -16,7 +17,7 @@ export async function POST(request) {
       );
     }
 
-    const user = await get("SELECT * FROM users WHERE username = ?", [username]);
+    const user = await get("SELECT * FROM users WHERE username = $1", [username]);
     if (!user) {
       return NextResponse.json({ message: "Invalid username or password" }, { status: 401 });
     }
