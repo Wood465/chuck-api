@@ -1,21 +1,23 @@
 {
   "name": "chuck-api",
   "version": "1.0.0",
-  "description": "",
-  "main": "server.js",
+  "private": true,
+  "description": "Chuck API built with Next.js route handlers",
   "scripts": {
-    "start": "node server.js",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
     "bcryptjs": "^3.0.3",
-    "cors": "^2.8.6",
-    "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
+    "next": "^15.2.5",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "sqlite3": "^6.0.1"
   }
 }
